@@ -31,7 +31,6 @@ function Pic({ base, alt, position, sizes = "(max-width: 900px) 100vw, 33vw" }: 
 export default function HomePage({ t }: { t: Dict }) {
   const NewTab = () => <span className="sr-only"> {t.newTab}</span>;
   const quoteBy = shown(t.quote.by);
-  const atelierP1 = shown(t.atelier.p1);
   return (
     <>
       <StructuredData t={t} />
@@ -147,8 +146,11 @@ export default function HomePage({ t }: { t: Dict }) {
               <h2 className="serif caps" lang="en" dir="ltr">
                 {t.atelier.title1} <em>{t.atelier.title2}</em>
               </h2>
-              {atelierP1 && <p className="muted">{atelierP1}</p>}
-              <p className="muted" style={{ marginBottom: 36 }}>{t.atelier.p2}</p>
+              {t.atelier.story.map((para, i) => (
+                <p key={i} className="muted" style={i === t.atelier.story.length - 1 ? { marginBottom: 36 } : undefined}>
+                  {para}
+                </p>
+              ))}
               <a className="link-line" href={`https://www.instagram.com/${contact.instagram}/`} target="_blank" rel="noopener" data-loc="atelier">
                 {t.atelier.cta}
                 <NewTab />
@@ -162,9 +164,8 @@ export default function HomePage({ t }: { t: Dict }) {
           <p className="band__tagline">{t.subscription.tagline}</p>
           <div className="tiers">
             {t.subscription.tiers.map((tier) => (
-              <a key={tier.id} className="tier" href={waLink(t.subscription.waMessage(tier.name, tier.price))} target="_blank" rel="noopener" data-item={tier.id}>
+              <a key={tier.id} className="tier" href={waLink(t.subscription.waMessage(tier.name))} target="_blank" rel="noopener" data-item={tier.id}>
                 <span className="tier__name caps" lang="fr" dir="ltr">{tier.name}</span>
-                <span className="tier__price"><bdi>{tier.price}</bdi> {t.subscription.perMonth}</span>
                 <span className="tier__cta">{t.subscription.choose}<NewTab /></span>
               </a>
             ))}

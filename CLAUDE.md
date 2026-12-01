@@ -6,8 +6,8 @@ Hebrew is the primary language (RTL at `/`), English mirrors it at `/en/`.
 ## Approved direction (do not drift)
 - **Layout:** "A3 — Immersive film" from the design canvas (round 4): full-screen hero (now the brand anthurium still, by the
   client's choice — no video) with the cream logo and nav over it,
-  then the Concept A "Quiet Luxury Atelier" page: founder quote → collection (3 bouquets) → how to order (01–03) →
-  services I–IV (subscriptions, events & weddings, corporate, workshops) → atelier story → olive subscription band →
+  then the Concept A "Quiet Luxury Atelier" page: opening line by Noa & Maya → collection (3 bouquets) → how to order (01–03) →
+  services I–IV (subscriptions, events & weddings, corporate, workshops) → OUR STORY → olive subscription band →
   Instagram gallery → FAQ ("QUESTIONS", approved for SEO/GEO) → olive footer. ONE page only — no extra routes.
 - **Headings:** every heading is English, in capitals (`.caps`), identical on both languages; `<title>` is English.
 - **Font:** Heebo only, both languages. Thin (100–200) for display, 300 for text. Chosen by the client — no serifs.
@@ -19,7 +19,7 @@ Hebrew is the primary language (RTL at `/`), English mirrors it at `/en/`.
 ## SEO / GEO / accessibility (keep intact)
 - `lib/seo.ts` → `buildMetadata()` for both layouts (canonical, hreflang he/en/x-default, OG, twitter); `clean()` strips
   bidi marks from machine-readable text. `components/StructuredData.tsx` renders the JSON-LD graph from `site.ts`
-  (Florist without address — service-area business; bouquets have no price; Lé Club Floral prices numeric ILS).
+  (Florist without address — service-area business; founders Noa & Maya; bouquets and Lé Club Floral tiers have no price).
 - `app/robots.ts`, `app/sitemap.ts` (with images), `app/llms.txt/route.ts` — all generated from `site.ts`.
 - Canonical record (must match everywhere online): "NOÉM Flower Atelier", +972-54-227-0540, areas = `areas` in site.ts.
   Hod HaSharon is served but is NOT in the Ono Valley — never describe it as part of it.
@@ -39,11 +39,12 @@ Hebrew is the primary language (RTL at `/`), English mirrors it at `/en/`.
   Atelier photos come from the client's Google Drive folder (HEIC → webp 800/1400).
 
 ## Placeholders still open (in [brackets] in content/site.ts)
-Founder name + bio (quote attribution and atelier paragraph stay hidden until then), Hebrew spelling of the brand,
-order/delivery hours + same-day cut-off, email + accessibility contact, what each subscription tier includes.
+Hebrew spelling of the brand, order/delivery hours + same-day cut-off, email + accessibility contact, what each
+subscription tier includes. Founders are Noa & Maya (childhood friends); "OUR STORY" holds their own text verbatim.
 Pricing: bouquets have NO fixed price — each is priced individually (handmade, depends on stock + budget; see
-`collection.handmade`). Subscriptions = "Lé Club Floral", three tiers: L'Essentiel ₪650, Signature ₪850,
-Le Jardin Privé ₪1,500 per month (weekly delivery). Delivery area: Ono Valley (Kiryat Ono, Savyon, Ganei Tikva, Yehud,
+`collection.handmade`). Subscriptions = "Lé Club Floral", three tiers (L'Essentiel, Signature, Le Jardin Privé), weekly
+delivery — prices are NOT shown on the site by the owner's choice (details on WhatsApp). Free delivery on orders over ₪500
+(top strip + FAQ). Delivery area: Ono Valley (Kiryat Ono, Savyon, Ganei Tikva, Yehud,
 Monosson, Ramat Ef'al, Kfar Ma'as, Giv'at Shmuel, Magshimim, Bnei Atarot) + Hod HaSharon.
 
 ## Commands

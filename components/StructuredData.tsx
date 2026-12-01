@@ -5,7 +5,6 @@ import { abs, clean, pageUrl } from "@/lib/seo";
 // One JSON-LD graph per page, generated from the same copy the page shows (so it can never drift).
 // Entity @ids are shared by /he and /en so search engines and AI see ONE NOÉM; only WebPage differs.
 const id = (frag: string) => `${siteUrl}/#${frag}`;
-const price = (p: string) => Number(p.replace(/[^\d.]/g, ""));
 
 export default function StructuredData({ t }: { t: Dict }) {
   const he = t.locale === "he";
@@ -47,6 +46,10 @@ export default function StructuredData({ t }: { t: Dict }) {
       slogan: "Where flowers become art.",
       logo: { "@type": "ImageObject", url: abs(media.logoPng), width: 512, height: 512 },
       image: [abs(media.ogImage), ...t.collection.bouquets.map((b) => abs(large(b.image)))],
+      founder: [
+        { "@type": "Person", name: he ? "נועה" : "Noa" },
+        { "@type": "Person", name: he ? "מאיה" : "Maya" },
+      ],
       telephone: "+972-54-227-0540",
       priceRange: "₪₪₪",
       knowsLanguage: ["he", "en"],
@@ -85,14 +88,7 @@ export default function StructuredData({ t }: { t: Dict }) {
             itemListElement: t.subscription.tiers.map((tier) => ({
               "@type": "Offer",
               name: tier.name.replace("’", "'"),
-              price: price(tier.price),
-              priceCurrency: "ILS",
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
-                price: price(tier.price),
-                priceCurrency: "ILS",
-                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
-              },
+              // No price on the site: details are given personally on WhatsApp.
               itemOffered: { "@id": id("service-subscriptions") },
             })),
           },

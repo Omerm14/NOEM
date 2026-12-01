@@ -63,7 +63,11 @@ export default function Header({ t }: { t: HeaderCopy }) {
 
   return (
     <header ref={ref} className={cls}>
-      <div className="announce" lang="fr" dir="ltr">{t.announcement}</div>
+      <div className="announce">
+        <span lang="fr" dir="ltr" className="announce__brand">{t.announcement.brand}</span>
+        <span aria-hidden="true" className="announce__sep">·</span>
+        <span className="announce__note">{t.announcement.note}</span>
+      </div>
       <div className="wrap header-row">
         <nav aria-label={t.locale === "he" ? "ראשי" : "Main"} className="main-nav">
           {t.nav.map((n) => (
