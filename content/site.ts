@@ -88,7 +88,7 @@ export type Dict = {
   skip: string;
   newTab: string;
   homeLabel: string;
-  announcement: string;
+  announcement: { brand: string; note: string };
   nav: { href: string; label: string }[];
   switchLabel: string;
   switchHref: string;
@@ -103,9 +103,9 @@ export type Dict = {
   howToOrder: string;
   steps: { n: string; title: string; text: string }[];
   services: { eyebrow: string; title: string; more: string; items: { n: string; title: string; text: string; id: string; wa: string }[] };
-  atelier: { eyebrow: string; title1: string; title2: string; p1: string; p2: string; cta: string; alt: string };
-  subscription: { name: string; tagline: string; perMonth: string; choose: string; tiers: { id: string; name: string; price: string }[]; waMessage: (tier: string, price: string) => string };
-  gallery: { title: string; alts: string[] };
+  atelier: { eyebrow: string; title1: string; title2: string; story: string[]; cta: string; alt: string };
+  subscription: { name: string; tagline: string; choose: string; tiers: { id: string; name: string }[]; waMessage: (tier: string) => string };
+  gallery: { title: string; alts: string[]; label: string; prev: string; next: string };
   faq: { title: string; items: { id: string; q: string; a: string }[] };
   footer: { tagline: string; visit: string; delivery: string; atelierCol: string; rights: string; statementLink: string };
   statement: {
@@ -129,7 +129,7 @@ export const he: Dict = {
   skip: "דילוג לתוכן הראשי",
   newTab: "(נפתח בחלון חדש)",
   homeLabel: "NOÉM, דף הבית",
-  announcement: "L’art de la fleur",
+  announcement: { brand: "L’art de la fleur", note: "משלוח חינם בקנייה מעל 500 ₪" },
   nav: [
     { href: "#collection", label: "זרים" },
     { href: "#subscriptions", label: "מנויים" },
@@ -153,13 +153,13 @@ export const he: Dict = {
     videoLabel: "זרים של NOÉM באטלייה",
   },
   quote: {
-    text: "\"אני עובדת עם מה שהעונה מביאה, מנתור ודליה ועד טוודיה תכולה, ומשאירה לכל גבעול קצת מהפראות שלו.\"",
-    by: "[שם המייסדת], מעצבת פרחים",
+    text: "אנחנו מאמינות שפרחים הם הרבה מעבר ליופי, הם אומנות. הם דרך להביע רגש, להלביש חלל ולהפוך כל רגע לבלתי נשכח.",
+    by: "נועה ומאיה, NOÉM",
   },
   collection: {
     title: "Our Collection",
     handmade: "כל זר פרחים נקשר ביד באטלייה, ואין שני זרים זהים. הוא נבנה מהפרחים שיש לנו באותו יום ולפי התקציב שלכם, ולכן כל זר מתומחר בנפרד.",
-    about: "NOÉM היא אטלייה לזרי פרחים בעבודת יד בבקעת אונו ובהוד השרון. אנחנו מכינים זרים במשלוח עד הבית, מנוי פרחים שבועי החל מ-₪650 לחודש, ופרחים לחתונות, לאירועים ולעסקים. ההזמנה בוואטסאפ או בטלפון.",
+    about: "NOÉM היא אטלייה לזרי פרחים בעבודת יד בבקעת אונו ובהוד השרון. אנחנו מכינים זרים במשלוח עד הבית, מנוי פרחים שבועי, ופרחים לחתונות, לאירועים ולעסקים. ההזמנה בוואטסאפ או בטלפון.",
     cta: "להזמנה בוואטסאפ",
     waMessage: (name) => `שלום NOÉM, אשמח להזמין את הזר \"${name}\". התקציב שלי: `,
     bouquets: [
@@ -200,7 +200,7 @@ export const he: Dict = {
     title: "The atelier's services",
     more: "לפרטים",
     items: [
-      { id: "subscriptions", n: "I.", title: "Subscriptions", text: "Lé Club Floral הוא מנוי פרחים שבועי. זר חדש בבית בכל שבוע, בשלוש חבילות, החל מ-₪650 לחודש.", wa: "שלום NOÉM, אשמח לשמוע על מנוי פרחים." },
+      { id: "subscriptions", n: "I.", title: "Subscriptions", text: "Lé Club Floral הוא מנוי פרחים שבועי. זר חדש בבית בכל שבוע, בשלוש חבילות.", wa: "שלום NOÉM, אשמח לשמוע על מנוי פרחים." },
       { id: "events", n: "II.", title: "Events & Weddings", text: "זר כלה, פרחים לחתונה, עיצוב שולחנות והתקנות, מהסקיצה הראשונה ועד היום עצמו.", wa: "שלום NOÉM, אשמח לשמוע על פרחים לאירוע או לחתונה." },
       { id: "corporate", n: "III.", title: "Corporate", text: "פרחים למשרד, ללובי ולבוטיק בסידור שבועי קבוע, ומתנות פרחים ללקוחות.", wa: "שלום NOÉM, אשמח לשמוע על פרחים לעסק, סידורים קבועים ומתנות ללקוחות." },
       { id: "workshops", n: "IV.", title: "Workshops", text: "סדנת פרחים בקבוצה קטנה, במקום שנקבע מראש. לומדים להרכיב זר ויוצאים איתו הביתה.", wa: "שלום NOÉM, אשמח לשמוע על סדנאות הפרחים." },
@@ -208,27 +208,34 @@ export const he: Dict = {
   },
   atelier: {
     eyebrow: "The Atelier",
-    title1: "Every detail,",
-    title2: "considered.",
-    p1: "[פסקה קצרה על המייסדת: איפה למדה, למה פתחה את NOÉM, ומה מייחד את דרך העבודה באטלייה.]",
-    p2: "מהכרטיס בכתב יד ועד הסרט על השקית, שום דבר לא יוצא מהאטלייה במקרה.",
-    cta: "הסיפור שלנו",
+    title1: "Our",
+    title2: "story.",
+    story: [
+      "אנחנו נועה ומאיה, חברות ילדות ולאחרונה הגשמנו חלום קטן ופתחנו את NOÉM – מותג פרחים בוטיקי שנולד מתוך אהבה לפרחים, לאסתטיקה וליצירה.",
+      "תמיד האמנו שלפרחים יש את היכולת לשנות את האווירה בחלל, לשמח, לרגש ולהפוך גם יום רגיל לקצת יותר מיוחד.",
+      "מתוך האהבה הזו יצרנו מקום שמביא את הטעם האישי שלנו לידי ביטוי, עם פרחים שנבחרים בקפידה, שילובים ייחודיים ותשומת לב לכל פרט קטן.",
+      "כל זר וכל סידור שאנחנו יוצרות נשזר בעבודת יד ובהמון אהבה, מתוך רצון להכניס קצת מהיופי שאנחנו כל כך אוהבות גם אליכם הביתה.",
+      "אנחנו מתרגשות לחלוק איתכם את העולם שלנו ולהיות חלק מהרגעים הקטנים והגדולים שלכם.",
+    ],
+    cta: "לאינסטגרם שלנו",
     alt: "זר צהוב בשקית NOÉM עם כרטיס בכתב יד",
   },
   subscription: {
     name: "Lé Club Floral",
     tagline: "יוקרה בכל שבוע.",
-    perMonth: "לחודש",
-    choose: "להצטרפות",
+    choose: "לפרטים נוספים והצטרפות",
     tiers: [
-      { id: "essentiel", name: "L’Essentiel", price: "₪650" },
-      { id: "signature", name: "Signature", price: "₪850" },
-      { id: "jardin", name: "Le Jardin Privé", price: "₪1,500" },
+      { id: "essentiel", name: "L’Essentiel" },
+      { id: "signature", name: "Signature" },
+      { id: "jardin", name: "Le Jardin Privé" },
     ],
-    waMessage: (tier, price) => `שלום NOÉM, אשמח להצטרף ל-Lé Club Floral במנוי ${tier} (${price} לחודש).`,
+    waMessage: (tier) => `שלום NOÉM, אשמח לשמוע פרטים על Lé Club Floral במנוי ${tier}.`,
   },
   gallery: {
     title: "From the atelier",
+    label: "גלריית עבודות של NOÉM, אפשר לגלול הצידה",
+    prev: "התמונה הקודמת",
+    next: "התמונה הבאה",
     alts: [
       "זר גרברות צהובות וחרציות בעטיפת שמנת עם סרט וכרטיס NOÉM",
       "סידור פרחים בקופסה עם ורדים, דלפיניום תכלת וכרטיס NOÉM",
@@ -239,10 +246,10 @@ export const he: Dict = {
   faq: {
     title: "Questions",
     items: [
-      { id: "delivery", q: "לאן אתם עושים משלוח פרחים?", a: "NOÉM מוסרת זרים ומנויים ביד בכל בקעת אונו, בקריית אונו, סביון, גני תקווה, יהוד, מונוסון, רמת אפעל, כפר מעש, גבעת שמואל, מגשימים ובני עטרות, וגם בהוד השרון." },
+      { id: "delivery", q: "לאן אתם עושים משלוח פרחים?", a: "NOÉM מוסרת זרים ומנויים ביד בכל בקעת אונו, בקריית אונו, סביון, גני תקווה, יהוד, מונוסון, רמת אפעל, כפר מעש, גבעת שמואל, מגשימים ובני עטרות, וגם בהוד השרון. המשלוח חינם בהזמנה מעל 500 ₪." },
       { id: "order", q: "איך מזמינים זר פרחים?", a: "לוחצים על \"להזמנה בוואטסאפ\" ליד הזר שבחרתם, ונפתחת הודעה עם שם הזר. מוסיפים תקציב, תאריך ונוסח לכרטיס, ואנחנו מאשרים איתכם אישית את פרחי היום ואת חלון המשלוח. אפשר גם להתקשר ל-054-227-0540." },
       { id: "price", q: "כמה עולה זר פרחים?", a: "לזרים של NOÉM אין מחיר קבוע. כל זר נקשר ביד מהפרחים שיש באטלייה באותו יום ומתומחר לפי התקציב שלכם." },
-      { id: "subscription", q: "איך עובד מנוי הפרחים?", a: "Lé Club Floral הוא מנוי הפרחים השבועי של NOÉM. בכל שבוע מגיע הביתה זר חדש, ויש שלוש חבילות: L’Essentiel ב-₪650, Signature ב-₪850 ו-Le Jardin Privé ב-₪1,500 לחודש." },
+      { id: "subscription", q: "איך עובד מנוי הפרחים?", a: "Lé Club Floral הוא מנוי הפרחים השבועי של NOÉM. בכל שבוע מגיע הביתה זר חדש, ויש שלוש חבילות: L’Essentiel, Signature ו-Le Jardin Privé. את הפרטים על כל חבילה נשמח לשלוח לכם בוואטסאפ." },
       { id: "weddings", q: "אתם מעצבים פרחים לחתונה וזר כלה?", a: "כן. NOÉM מעצבת זרי כלה, שולחנות והתקנות פרחים לחתונות ולאירועים, מהסקיצה הראשונה ועד היום עצמו. כדאי לפנות אלינו מוקדם ככל האפשר." },
       { id: "corporate", q: "יש לכם פרחים למשרד ומתנות לעסקים?", a: "כן. אנחנו מכינים סידורי פרחים שבועיים ללובי, למשרד ולבוטיק, ומתנות פרחים ללקוחות, בתיאום אישי." },
       { id: "atelier", q: "איפה נמצאת האטלייה?", a: "ל-NOÉM אין חנות או מקום פתוח לקהל. כל ההזמנות נמסרות במשלוח עד הבית בבקעת אונו ובהוד השרון, וסדנאות הפרחים מתקיימות במקום שנקבע מראש ונמסר בעת ההרשמה." },
@@ -294,7 +301,7 @@ export const en: Dict = {
   skip: "Skip to main content",
   newTab: "(opens in a new tab)",
   homeLabel: "NOÉM home",
-  announcement: "L’art de la fleur",
+  announcement: { brand: "L’art de la fleur", note: "Free delivery on orders over ₪500" },
   nav: [
     { href: "#collection", label: "Bouquets" },
     { href: "#subscriptions", label: "Subscriptions" },
@@ -317,13 +324,13 @@ export const en: Dict = {
     videoLabel: "NOÉM bouquets at the atelier",
   },
   quote: {
-    text: "“I work with what the season brings, from stock and dahlias to blue tweedia, and let each stem keep a little of its wildness.”",
-    by: "[Founder name], Florist",
+    text: "We believe flowers are far more than beauty. They are art. A way to express emotion, to dress a space and to make every moment unforgettable.",
+    by: "Noa & Maya, NOÉM",
   },
   collection: {
     title: "Our Collection",
     handmade: "Every bouquet is tied by hand at the atelier, and no two are alike. We compose each one from the flowers we have that day and to your budget, so every bouquet is priced individually.",
-    about: "NOÉM is a flower atelier serving the Ono Valley and Hod HaSharon in Israel. We make hand-tied bouquets delivered to the door, a weekly flower subscription from ₪650 a month, and flowers for weddings, events and businesses. Orders by WhatsApp or phone.",
+    about: "NOÉM is a flower atelier serving the Ono Valley and Hod HaSharon in Israel. We make hand-tied bouquets delivered to the door, a weekly flower subscription, and flowers for weddings, events and businesses. Orders by WhatsApp or phone.",
     cta: "Order on WhatsApp",
     waMessage: (name) => `Hello NOÉM, I'd like to order the “${name}” bouquet. My budget: `,
     bouquets: [
@@ -343,7 +350,7 @@ export const en: Dict = {
     title: "The atelier's services",
     more: "Discover",
     items: [
-      { id: "subscriptions", n: "I.", title: "Subscriptions", text: "Lé Club Floral is our weekly flower subscription. A new bouquet at home every week, in three tiers, from ₪650 a month.", wa: "Hello NOÉM, I'd like to hear about a flower subscription." },
+      { id: "subscriptions", n: "I.", title: "Subscriptions", text: "Lé Club Floral is our weekly flower subscription. A new bouquet at home every week, in three tiers.", wa: "Hello NOÉM, I'd like to hear about a flower subscription." },
       { id: "events", n: "II.", title: "Events & Weddings", text: "Bridal bouquets, wedding flowers, tablescapes and installations, from the first sketch to the day itself.", wa: "Hello NOÉM, I'd like to hear about flowers for an event or wedding." },
       { id: "corporate", n: "III.", title: "Corporate", text: "Flowers for offices, lobbies and boutiques on a fixed weekly schedule, plus floral gifts for clients.", wa: "Hello NOÉM, I'd like to hear about flowers for my business, regular arrangements and client gifts." },
       { id: "workshops", n: "IV.", title: "Workshops", text: "A small-group flower workshop at a venue arranged in advance. Learn to compose a bouquet and take it home.", wa: "Hello NOÉM, I'd like to hear about your flower workshops." },
@@ -351,27 +358,34 @@ export const en: Dict = {
   },
   atelier: {
     eyebrow: "The Atelier",
-    title1: "Every detail,",
-    title2: "considered.",
-    p1: "[A short paragraph about the founder: where she trained, why she opened NOÉM, and what makes the atelier's way of working different.]",
-    p2: "From the hand-written card to the ribbon on the bag, nothing leaves the atelier by accident.",
-    cta: "Our story",
+    title1: "Our",
+    title2: "story.",
+    story: [
+      "We are Noa and Maya, childhood friends who recently made a small dream come true and opened NOÉM, a boutique flower brand born from a love of flowers, beauty and making things by hand.",
+      "We have always believed that flowers can change the feeling of a room, bring joy, move people and turn an ordinary day into something a little more special.",
+      "From that love we created a place that expresses our own taste, with carefully chosen flowers, distinctive combinations and attention to every small detail.",
+      "Every bouquet and arrangement we create is tied by hand with a lot of love, because we want to bring a little of the beauty we love so much into your home too.",
+      "We are excited to share our world with you and to be part of your small and big moments.",
+    ],
+    cta: "On Instagram",
     alt: "Yellow bouquet in a NOÉM bag with a hand-written card",
   },
   subscription: {
     name: "Lé Club Floral",
     tagline: "Luxury every week.",
-    perMonth: "/ month",
-    choose: "Join",
+    choose: "Details & joining",
     tiers: [
-      { id: "essentiel", name: "L’Essentiel", price: "₪650" },
-      { id: "signature", name: "Signature", price: "₪850" },
-      { id: "jardin", name: "Le Jardin Privé", price: "₪1,500" },
+      { id: "essentiel", name: "L’Essentiel" },
+      { id: "signature", name: "Signature" },
+      { id: "jardin", name: "Le Jardin Privé" },
     ],
-    waMessage: (tier, price) => `Hello NOÉM, I'd like to join Lé Club Floral with the ${tier} subscription (${price} / month).`,
+    waMessage: (tier) => `Hello NOÉM, I'd like to hear more about the ${tier} tier of Lé Club Floral.`,
   },
   gallery: {
     title: "From the atelier",
+    label: "NOÉM work gallery, scroll sideways",
+    prev: "Previous photo",
+    next: "Next photo",
     alts: [
       "Yellow gerbera and chrysanthemum bouquet in a cream wrap with a ribbon and a NOÉM card",
       "Box arrangement with roses, pale blue delphinium and a NOÉM card",
@@ -382,10 +396,10 @@ export const en: Dict = {
   faq: {
     title: "Questions",
     items: [
-      { id: "delivery", q: "Where do you deliver flowers?", a: "NOÉM hand-delivers bouquets and subscriptions across the Ono Valley, including Kiryat Ono, Savyon, Ganei Tikva, Yehud, Monosson, Ramat Ef'al, Kfar Ma'as, Giv'at Shmuel, Magshimim and Bnei Atarot, and also to Hod HaSharon." },
+      { id: "delivery", q: "Where do you deliver flowers?", a: "NOÉM hand-delivers bouquets and subscriptions across the Ono Valley, including Kiryat Ono, Savyon, Ganei Tikva, Yehud, Monosson, Ramat Ef'al, Kfar Ma'as, Giv'at Shmuel, Magshimim and Bnei Atarot, and also to Hod HaSharon. Delivery is free on orders over ₪500." },
       { id: "order", q: "How do I order a bouquet?", a: "Tap “Order on WhatsApp” next to the bouquet you like, and a message opens with the bouquet already named. Add your budget, date and card wording, and we confirm the flowers of the day and the delivery window with you personally. You can also call +972 54-227-0540." },
       { id: "price", q: "How much does a bouquet cost?", a: "NOÉM bouquets have no fixed price. Each one is tied by hand from the flowers in the atelier that day and priced to your budget." },
-      { id: "subscription", q: "How does the flower subscription work?", a: "Lé Club Floral is NOÉM's weekly flower subscription. A new bouquet arrives every week, in three tiers: L’Essentiel at ₪650, Signature at ₪850 and Le Jardin Privé at ₪1,500 a month." },
+      { id: "subscription", q: "How does the flower subscription work?", a: "Lé Club Floral is NOÉM's weekly flower subscription. A new bouquet arrives every week, in three tiers: L’Essentiel, Signature and Le Jardin Privé. We are happy to send you the details of each tier on WhatsApp." },
       { id: "weddings", q: "Do you design wedding flowers and bridal bouquets?", a: "Yes. NOÉM designs bridal bouquets, tablescapes and floral installations for weddings and events, from the first sketch to the day itself. It's best to reach out as early as you can." },
       { id: "corporate", q: "Do you offer flowers for offices and corporate gifts?", a: "Yes. We make weekly arrangements for lobbies, offices and boutiques, and floral gifts for clients, arranged with you personally." },
       { id: "atelier", q: "Where is the atelier?", a: "NOÉM has no shop or premises open to the public. Every order is delivered to the door across the Ono Valley and Hod HaSharon, and flower workshops are held at a venue arranged in advance and shared when you book." },
